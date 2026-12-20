@@ -1226,6 +1226,30 @@ public class AiliaSpeech
 
 	/**
 	* \~japanese
+	* @brief 現在の端末に対応する事前コンパイル済みパッケージ用のモデル名を取得します。
+	* @param model_name モデル名の格納先（例: "mt6991"、"qcs6490"）。失敗時はNULL。
+	*   返された文字列はライブラリが所有するため、呼び出し側で解放しないでください。
+	* @return
+	*   成功時は \ref AILIA_STATUS_SUCCESS 、失敗時はエラーコードを返します。
+	* @details
+	*   インスタンスは不要です。MediaTek SoCを検出した場合はNeuronプラグインをロードせずに
+	*   モデル名を返します。それ以外ではQNNプラグインを遅延ロードしてモデル名を取得します。
+	*
+	* \~english
+	* @brief Gets the model name used in precompiled package filenames for the current device.
+	* @param model_name Storage for the model name (for example, "mt6991" or "qcs6490"), or NULL on failure.
+	*   The library owns the returned string.
+	* @return
+	*   \ref AILIA_STATUS_SUCCESS on success, or an error code.
+	* @details
+	*   No instance is required. MediaTek SoCs are detected without loading the Neuron plug-in.
+	*   Otherwise the QNN plug-in is loaded on demand.
+	*/
+	[DllImport(LIBRARY_NAME)]
+	public static extern int ailiaSpeechGetModelName(ref IntPtr model_name);
+
+	/**
+	* \~japanese
 	* @brief QNNのグラフスイッチングを設定します。
 	* @param net ネットワークオブジェクトポインタ
 	* @param enable 0: 無効（既定値）、1: 有効
