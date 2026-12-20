@@ -114,6 +114,32 @@ public class AiliaSpeechModel : IDisposable
         return Marshal.PtrToStringAnsi(name);
     }
 
+    /**
+    * \~japanese
+    * @brief    現在の端末に対応する事前コンパイル済みパッケージ用のモデル名を取得します。
+    * @return
+    *   モデル名（例: "mt6991"、"qcs6490"）。
+    * @details
+    *   インスタンスを作成せずに呼び出せます。
+    * @throw InvalidOperationException モデル名を取得できない場合
+    *
+    * \~english
+    * @brief    Get the model name used in precompiled package filenames for the current device.
+    * @return
+    *   The model name (for example, "mt6991" or "qcs6490").
+    * @details
+    *   No instance needs to be created.
+    * @throw InvalidOperationException If the model name cannot be obtained
+    */
+    public static string GetModelName(){
+        IntPtr name = IntPtr.Zero;
+        int status = AiliaSpeech.ailiaSpeechGetModelName(ref name);
+        if (status != Ailia.AILIA_STATUS_SUCCESS || name == IntPtr.Zero){
+            throw new InvalidOperationException("Failed to get model name. Status: " + status);
+        }
+        return Marshal.PtrToStringAnsi(name);
+    }
+
     /****************************************************************
      * 実行環境の取得
      */
