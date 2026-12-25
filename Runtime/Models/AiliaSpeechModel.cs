@@ -28,6 +28,7 @@ public class AiliaSpeechModel : IDisposable
     private bool live_mode = false;
     private bool post_process_mode = false;
     private bool qnn_graph_switching = false;
+    private int quantization_mode = AiliaSpeech.AILIA_SPEECH_QUANTIZATION_NONE;
     private bool vad_buffered_mode = false;
 
     // settings
@@ -201,6 +202,18 @@ public class AiliaSpeechModel : IDisposable
 
     /**
     * \~japanese
+    * @brief 次の Open で使用する Whisper と SenseVoice Small の量子化モードを設定します。
+    * @param mode AILIA_SPEECH_QUANTIZATION_NONE（既定値）または AILIA_SPEECH_QUANTIZATION_INT8
+    * \~english
+    * @brief Selects the Whisper or SenseVoice Small quantization mode for the next Open call.
+    * @param mode AILIA_SPEECH_QUANTIZATION_NONE (default) or AILIA_SPEECH_QUANTIZATION_INT8
+    */
+    public void SetQuantizationMode(int mode){
+        quantization_mode = mode;
+    }
+
+    /**
+    * \~japanese
     * @brief QNNのグラフスイッチングを設定します。
     * @param enable   trueで有効（既定値はfalse）
     * @details
@@ -260,6 +273,15 @@ public class AiliaSpeechModel : IDisposable
         Check(status, "ailiaSpeechCreate");
         if (status != 0){
             return false;
+        }
+
+        if (quantization_mode != AiliaSpeech.AILIA_SPEECH_QUANTIZATION_NONE){
+            status = AiliaSpeech.ailiaSpeechSetQuantizationMode(net, quantization_mode);
+            Check(status, "ailiaSpeechSetQuantizationMode");
+            if (status != 0){
+                Close();
+                return false;
+            }
         }
 
         if (qnn_graph_switching){

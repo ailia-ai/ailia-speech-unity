@@ -187,6 +187,22 @@ public class AiliaSpeech
 	*/
 	public const Int32 AILIA_SPEECH_FLAG_LIVE = (1);
 
+	/**
+	* \~japanese
+	* @brief 既定の推論方式を使用します。
+	* \~english
+	* @brief Use the default inference path.
+	*/
+	public const Int32 AILIA_SPEECH_QUANTIZATION_NONE = (0);
+
+	/**
+	* \~japanese
+	* @brief INT8 量子化を使用します。
+	* \~english
+	* @brief Use INT8 quantization.
+	*/
+	public const Int32 AILIA_SPEECH_QUANTIZATION_INT8 = (1);
+
 	/****************************************************************
 	* VAD定義
 	**/
@@ -690,6 +706,28 @@ public class AiliaSpeech
 	*/
 	[DllImport(LIBRARY_NAME)]
 	public static extern int ailiaSpeechCreate(ref IntPtr net, int env_id, int num_thread, int memory_mode, int task, int flag, AILIASpeechApiCallback callback, int version);
+
+	/**
+	* \~japanese
+	* @brief Whisper と SenseVoice Small の ONNX モデルの量子化モードを設定します。
+	* @param net インスタンス
+	* @param mode AILIA_SPEECH_QUANTIZATION_NONE（既定値）または AILIA_SPEECH_QUANTIZATION_INT8
+	* @return 成功時は AILIA_STATUS_SUCCESS。INT8 を利用できない環境では AILIA_STATUS_UNIMPLEMENTED。
+	* @details
+	*   ailiaSpeechCreate の後、モデルを開く前に呼び出します。INT8 では AILIA_ENVIRONMENT_ID_AUTO で
+	*   利用可能なアクセラレータと CPU を併用し、CPU 環境を指定した場合は CPU のみを使用します。
+	*
+	* \~english
+	* @brief Set the quantization mode for Whisper and SenseVoice Small ONNX models.
+	* @param net Instance
+	* @param mode AILIA_SPEECH_QUANTIZATION_NONE (default) or AILIA_SPEECH_QUANTIZATION_INT8
+	* @return AILIA_STATUS_SUCCESS on success or AILIA_STATUS_UNIMPLEMENTED if INT8 is unavailable.
+	* @details
+	*   Call after ailiaSpeechCreate and before opening a model. With INT8, AILIA_ENVIRONMENT_ID_AUTO
+	*   uses available accelerators alongside the CPU. Selecting the CPU environment disables acceleration.
+	*/
+	[DllImport(LIBRARY_NAME)]
+	public static extern int ailiaSpeechSetQuantizationMode(IntPtr net, int mode);
 
 	/**
 	* \~japanese
